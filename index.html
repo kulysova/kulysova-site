@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна Кулысова — Бренд-директор и антикризисный консультант</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #131315;
+    --card-dark: #292929;
+    --bg-light: #FFFFFF;
+    --card-light: #F2F2F2;
+    --accent: #A5FF03;
+    --blue: #253FF6;
+    --blue-text: #7284FF;
+    --text-dark: #17171A;
+    --text-muted: #5B5B60;
+    --white: #FFFFFF;
+    --muted: #C4C4C9;
+    --muted2: #8E8E93;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-light);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Unbounded', sans-serif;
+  }
+
+  /* TICK ACCENT */
+  .tick {
+    display: block;
+    width: 48px;
+    height: 5px;
+    background: var(--accent);
+    margin-bottom: 16px;
+    border-radius: 0;
+  }
+  .tick-blue { background: var(--blue); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg-dark);
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+  }
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Mulish', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO — DARK */
+  .hero {
+    background: var(--bg-dark);
+    padding: 100px 60px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-eyebrow {
+    font-family: 'Mulish', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(20px, 2.8vw, 38px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    max-width: 820px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 12px;
+  }
+  .hero-niche {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 36px;
+    font-weight: 500;
+  }
+  .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg-dark);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 32px;
+    border: 1px solid #444;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTION BASE */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: 'Mulish', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 48px;
+    max-width: 700px;
+  }
+
+  /* BLOCK 1.5 — VIDEO — BLUE */
+  .video-section {
+    background: var(--blue);
+    padding: 60px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .video-frame {
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+  }
+  .video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+  }
+  .video-play {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-play::after {
+    content: ''; width: 0; height: 0; border-style: solid;
+    border-width: 10px 0 10px 20px;
+    border-color: transparent transparent transparent var(--bg-dark);
+    margin-left: 4px;
+  }
+  .video-text h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--white);
+    margin-bottom: 12px; line-height: 1.3;
+  }
+  .video-text p {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    line-height: 1.7; margin-bottom: 24px;
+  }
+
+  /* BLOCK 2 — TRIGGERS — LIGHT */
+  .triggers { background: var(--bg-light); }
+  .triggers .section-title { color: var(--text-dark); }
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .trigger-card {
+    background: var(--card-light);
+    padding: 40px 32px;
+    border-radius: 4px;
+  }
+  .trigger-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .trigger-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* BLOCK 3 — ABOUT — BLUE */
+  .about { background: var(--blue); padding: 60px 60px; }
+  .about .section-title { color: var(--white); margin-bottom: 20px; font-size: clamp(18px, 2vw, 28px); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.6fr 1.6fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .about-left {}
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-family: 'Mulish', sans-serif;
+    margin-bottom: 16px;
+  }
+  .about-links { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .about-link {
+    color: var(--accent);
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .about-link:hover { color: var(--white); }
+  .about-link::after { content: '→'; }
+  .about-right p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 16px;
+  }
+  .about-right p:last-child { margin-bottom: 0; }
+  .about-right strong { color: var(--white); font-weight: 600; }
+
+  .about-links-mobile {
+    display: none;
+  }
+
+  /* BLOCK 4 — WHY ME — LIGHT */
+  .why { background: var(--bg-light); }
+  .why .section-title { color: var(--text-dark); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .why-card {
+    background: var(--card-light);
+    padding: 36px 28px;
+  }
+  .why-card.accent-card {
+    background: var(--bg-dark);
+  }
+  .why-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .why-card.accent-card h4 { color: var(--accent); }
+  .why-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .why-card.accent-card p { color: var(--muted); }
+
+  /* BLOCK 5 — ENTRY — BLUE */
+  .entry { background: var(--blue); }
+  .entry .section-title { color: var(--white); }
+  .entry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .entry-card {
+    background: rgba(255,255,255,0.12);
+    padding: 40px;
+    border-radius: 4px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .entry-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .entry-card .meta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .entry-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+  }
+  .entry-price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* BLOCK 6 — PRODUCTS — LIGHT */
+  .products { background: var(--bg-light); }
+  .products .section-title { color: var(--text-dark); }
+  .products-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: -32px;
+    margin-bottom: 48px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--card-light);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-card.featured {
+    background: var(--bg-dark);
+    border: 1.5px solid var(--accent);
+  }
+  .product-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .product-card.featured .product-header {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .product-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-family: 'Mulish', sans-serif;
+  }
+  .product-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .product-card.featured h3 { color: var(--white); }
+  .product-duration {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .product-card.featured .product-duration { color: var(--muted2); }
+  .product-body {
+    padding: 20px 24px 28px;
+  }
+  .product-price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .product-card.featured .product-price { color: var(--accent); }
+  .product-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .product-card.featured .product-desc { color: var(--muted); }
+  .product-toggle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    font-family: 'Mulish', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    width: 100%;
+    min-height: 44px;
+  }
+  .product-card.featured .product-toggle { color: var(--accent); }
+  .product-toggle:hover { opacity: 0.7; }
+  .product-details {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin-top: 0;
+  }
+  .product-card.featured .product-details {
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .product-details.open { display: block; }
+  .product-details ul {
+    list-style: none;
+    margin-top: 20px;
+  }
+  .product-details ul li {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    gap: 10px;
+  }
+  .product-card.featured .product-details ul li {
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .product-details ul li::before {
+    content: '—';
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  .product-card.featured .product-details ul li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* BLOCK 8 — FAQ — DARK */
+  .faq { background: var(--bg-dark); }
+  .faq .section-title { color: var(--white); }
+  .faq-list { max-width: 800px; }
+  .faq-item {
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .faq-question span {
+    font-family: 'Mulish', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .faq-icon {
+    color: var(--accent);
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    display: none;
+    padding: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .faq-item.open .faq-answer { display: block; }
+
+  /* BLOCK 9 — CASES — LIGHT */
+  .cases { background: var(--bg-light); }
+  .cases .section-title { color: var(--text-dark); }
+  .clients-belt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 64px;
+  }
+  .client-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--card-light);
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+  .clients-count {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .clients-count-label {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .case-card {
+    background: var(--card-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .case-media {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted2);
+    font-size: 13px;
+    font-family: 'Mulish', sans-serif;
+  }
+  .case-body { padding: 32px; }
+  .case-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .case-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .case-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .case-result {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.5;
+  }
+  .case-media-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .case-media-link:hover { color: var(--blue); }
+
+  .portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .portfolio-link:hover { color: var(--blue); }
+
+  /* BLOCK 10 — TIZER — DARK */
+  .tizer {
+    background: var(--bg-dark);
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    grid-template-rows: auto auto;
+    gap: 48px;
+    align-items: start;
+  }
+  .tizer-cta {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding-top: 16px;
+    border-top: 1px solid #2a2a2a;
+  }
+  .tizer-col { display: flex; flex-direction: column; }
+  .tizer-divider { background: #2a2a2a; width: 1px; align-self: stretch; }
+  .tizer-label {
+    font-family: 'Mulish', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .tizer-col p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .tizer-col strong { color: var(--white); }
+
+  /* BLOCK 11 — CTA — DARK with accent */
+  .cta-final {
+    background: var(--bg-light);
+    padding: 120px 60px;
+    text-align: center;
+    border-top: 1px solid #E8E8E8;
+  }
+  .cta-final h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--text-dark);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.15;
+  }
+  .cta-final h2 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+  .cta-final p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+  .cta-final .btn-group { justify-content: center; }
+
+  /* FOOTER */
+  footer {
+    background: #0c0c0e;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-size: 13px;
+    color: var(--muted2);
+  }
+
+  @media (max-width: 768px) {
+    /* Навбар */
+    nav {
+      padding: 14px 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .nav-logo { font-size: 12px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    .nav-links a { font-size: 11px; }
+
+    /* Секции */
+    section { padding: 48px 16px; }
+
+    /* Хедер */
+    .hero { padding: 90px 16px 40px; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    .hero h1 { font-size: 17px; margin-bottom: 12px; }
+    .hero-sub { font-size: 13px; margin-bottom: 8px; }
+    .hero-niche { margin-bottom: 20px; font-size: 11px; }
+    .btn-group { flex-direction: column; gap: 10px; }
+    .btn-primary, .btn-secondary { text-align: center; width: 100%; box-sizing: border-box; }
+
+    /* Триггеры */
+    .trigger-grid { grid-template-columns: 1fr; gap: 12px; }
+
+    /* Обо мне */
+    .about { padding: 48px 16px; }
+    .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    .about-left img {
+      width: 50%;
+      margin: 0 auto;
+      display: block;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 4px;
+    }
+    .about-links { display: none; }
+    .about-links-mobile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .about-right p { font-size: 14px; margin-bottom: 12px; }
+
+    /* Почему я — одна колонка */
+    .why-grid { grid-template-columns: 1fr; gap: 2px; }
+
+    /* Точка входа */
+    .entry { padding: 48px 16px; }
+    .entry-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    /* Форматы — одна колонка */
+    .products { padding: 48px 16px; }
+    .products-grid { grid-template-columns: 1fr; gap: 12px; }
+
+    /* Синяя прослойка */
+    .divider-strip { flex-direction: column; padding: 32px 16px; gap: 20px; }
+    .divider-strip p { font-size: 15px; }
+
+    /* Табы услуг */
+    .services-tabs { padding: 48px 16px; }
+    .tabs-switcher { max-width: 100%; }
+    .tab-btn { font-size: 10px; padding: 12px 8px; }
+    .specialists-grid { grid-template-columns: 1fr; gap: 12px; }
+    .specialists-desc { font-size: 14px; margin-bottom: 28px; }
+
+    /* Кейсы */
+    .cases { padding: 48px 16px; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .clients-count { font-size: 36px; }
+    .clients-belt { gap: 6px; }
+
+    /* FAQ */
+    .faq { padding: 48px 16px; }
+
+    /* Тизер — одна колонка */
+    .tizer {
+      grid-template-columns: 1fr;
+      padding: 48px 16px;
+      gap: 32px;
+    }
+    .tizer-divider { display: none; }
+    .tizer-col p { font-size: 14px; }
+
+    /* Блок видео */
+    .video-section {
+      grid-template-columns: 1fr;
+      padding: 48px 16px;
+      gap: 24px;
+    }
+
+    /* CTA */
+    .cta-final { padding: 48px 16px; }
+    .cta-final h2 { font-size: 22px; }
+
+    /* Футер */
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 16px; }
+  }
+
+  /* BLOCK 7 — SPECIALISTS — LIGHT */
+  .specialists { background: var(--bg-light); }
+  .specialists .section-title { color: var(--text-dark); margin-bottom: 16px; }
+  .specialists-sub {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .specialists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 800px;
+  }
+  .specialist-card {
+    background: var(--card-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .specialist-card.featured-specialist {
+    background: var(--bg-dark);
+    border: 1.5px solid var(--accent);
+  }
+  .specialist-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .featured-specialist .specialist-header {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .specialist-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-family: 'Mulish', sans-serif;
+  }
+  .specialist-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .featured-specialist h3 { color: var(--white); }
+  .specialist-duration {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .featured-specialist .specialist-duration { color: var(--muted2); }
+  .specialist-body { padding: 20px 28px 28px; }
+  .specialist-price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .featured-specialist .specialist-price { color: var(--accent); }
+  .specialist-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .featured-specialist .specialist-desc { color: var(--muted); }
+  .btn-specialist {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg-dark);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 12px 24px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-specialist:hover { opacity: 0.85; }
+
+
+  /* SERVICES TABS */
+  .services-tabs { background: var(--bg-dark); }
+  .services-tabs .section-title { color: var(--white); }
+  .tabs-switcher {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 480px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted2);
+    transition: all 0.2s;
+  }
+  .tab-btn.tab-active {
+    background: var(--accent);
+    color: var(--bg-dark);
+  }
+  .specialists-desc {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 40px;
+  }
+  .specialists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 800px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Анна <span>Кулысова</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#founders">Форматы</a></li>
+    <li><a href="#cases">Кейсы</a></li>
+    <li><a href="#cta">Написать</a></li>
+  </ul>
+</nav>
+
+<!-- BLOCK 1 — HERO -->
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">Бренд-директор · Антикризисный консультант · Ментор</div>
+  <h1>Привет! Я помогаю предпринимателям и солопренерам делать буст в бизнесе и карьере через собственные бренды</h1>
+  <p class="hero-sub">Через бренд я работаю с бизнесом и карьерой: помогаю фаундерам разобраться где сломаны продукты, команда или упаковка, а специалистам увидеть свои сильные стороны и выстроить карьерный трек. 15+ лет на агентской и клиентской стороне — знаю эту кухню с обеих сторон. Работаю лично, отвечаю за результат я.</p>
+  <p class="hero-niche">Для фаундеров среднего бизнеса в сервисных и креативных индустриях, фантехе, B2B2C и специалистов, работающих с брендом.</p>
+  <div class="btn-group">
+    <a href="#services" class="btn-primary">Посмотреть форматы</a>
+    <a href="#entry" class="btn-secondary">Экспресс-разбор бренда</a>
+  </div>
+</section>
+
+<!-- BLOCK 1.5 — VIDEO (скрыт до готовности видео) -->
+<section class="video-section" id="video" style="display: none;">
+  <div class="video-frame">
+    <!-- Замените src на ссылку YouTube/Vimeo когда будет готово видео -->
+    <!-- Пример: <iframe src="https://www.youtube.com/embed/ВАШ_ID" allowfullscreen></iframe> -->
+    <div class="video-play"></div>
+  </div>
+  <div class="video-text">
+    <h3>2 минуты о том, как я работаю</h3>
+    <p>Коротко о подходе, о том, с какими ситуациями приходят клиенты — и почему выбирают работу со мной, а не с агентством.</p>
+    <div class="btn-group">
+      <a href="#tizer" class="btn-primary" style="background: var(--accent); color: var(--bg-dark);">С кем я работаю →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 2 — TRIGGERS -->
+<section class="triggers" id="triggers">
+  <span class="tick"></span>
+  <div class="section-label">Узнаёте себя?</div>
+  <h2 class="section-title">Скорее всего, вы попали сюда по одной из этих причин</h2>
+  <div class="trigger-grid">
+    <div class="trigger-card">
+      <h3>Бизнес вырос — бренд не успел</h3>
+      <p>Компании уже несколько лет, всё работает, клиенты есть. Но открываешь сайт и думаешь: «Это же мы делали на коленке в самом начале». Стыдно показать инвестору. А конкурент тем временем сделал ребрендинг и вдруг выглядит профессиональнее — хотя продукт у него хуже.</p>
+    </div>
+    <div class="trigger-card">
+      <h3>Внутри всё сломалось — надо пересобирать</h3>
+      <p>Продукты не продаются так, как должны. Команда тянет в разные стороны. Клиенты уходят, и непонятно почему. Ощущение, что бизнес работает против себя. Это не про логотип — это про то, что что-то фундаментально разъехалось.</p>
+    </div>
+    <div class="trigger-card">
+      <h3>Запускаю новое — и нужно сделать это правильно</h3>
+      <p>Новый продукт, новое направление или выход на новый рынок. Дедлайн есть, бюджет ограничен, агентство берёт полгода и столько денег, что страшно. Хочется с первого раза сделать бренд, который не придётся переделывать через год.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 3 — ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <img src="anna.jpg" alt="Анна Кулысова" style="width: 100%; border-radius: 4px; display: block; object-fit: cover;">
+      <div class="about-links">
+        <a href="https://drive.google.com/file/d/1ZzBYHHNmHAcpQZR5DoEOrlEjVyKVsOZ0/view?usp=drive_link" target="_blank" class="about-link">Портфолио</a>
+        <a href="https://drive.google.com/file/d/1N8rvFIO5NSIiBQrRLoUjOS6sL1iNSjRC/view?usp=drive_link" target="_blank" class="about-link">Выступления</a>
+        <a href="https://h.careers/curators/anna-kulysova" target="_blank" class="about-link">Менторство</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <span class="tick"></span>
+      <div class="section-label" style="color: rgba(255,255,255,0.6);">Обо мне</div>
+      <p>Мой опыт — это <strong>15+ лет в бренд-маркетинге</strong> как на агентской стороне (Publicis Media, Dentsu Aegis, BBDO, Depot WPF), так и на стороне бренда (Столото, TDI Group, Olimpbet, стартапы в funtech/foodtech и biotech). Работала с <strong>50+ брендами</strong>, 16 из них — мировой топ.</p>
+      <p>С 2018 года веду консалтинговую практику — работаю с компаниями из креативных и сервисных индустрий. Есть опыт с российским рынком, ОАЭ, Мексикой и Италией.</p>
+      <p>Имея бэкграунд на стороне агентств, брендов и медиа, я прекрасно понимаю, что такое хороший клиентский сервис, удобные и понятные продукты, грамотный подход к работе команды. Все эти знания я внедряю в компаниях клиентов. <strong>Чиню то, что сломано — и строю то, чего ещё пока нет.</strong></p>
+      <p>Работаю лично — иногда с командой под задачу, но отвечаю за результат я. Захожу через бренд и работаю с тремя вертикалями: продукты, команды и упаковка бизнеса.</p>
+      <div class="about-links-mobile">
+        <a href="https://drive.google.com/file/d/1ZzBYHHNmHAcpQZR5DoEOrlEjVyKVsOZ0/view?usp=drive_link" target="_blank" class="about-link">Портфолио</a>
+        <a href="https://drive.google.com/file/d/1N8rvFIO5NSIiBQrRLoUjOS6sL1iNSjRC/view?usp=drive_link" target="_blank" class="about-link">Выступления</a>
+        <a href="https://h.careers/curators/anna-kulysova" target="_blank" class="about-link">Менторство</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 4 — WHY ME -->
+<section class="why" id="why">
+  <span class="tick tick-blue"></span>
+  <div class="section-label">Почему я</div>
+  <h2 class="section-title">Почему со мной, а не с альтернативами</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <h4>Брендинговые агентства</h4>
+      <p>3–6 месяцев, от 1,5 млн до бесконечности ₽. Работаете с менеджером — и часто не знаете, кто на самом деле делает ваш бренд: именитый арт-дир или джун с небольшим опытом?</p>
+    </div>
+    <div class="why-card">
+      <h4>Фрилансеры</h4>
+      <p>Закрывают часть задачи — либо дизайн, либо стратегия. Полного цикла нет, и за общий результат никто не отвечает.</p>
+    </div>
+    <div class="why-card">
+      <h4>AI-генераторы</h4>
+      <p>Быстро, но шаблонно. Без понимания вашего бизнеса, рынка и аудитории — на выходе логотип, который мог быть у кого угодно.</p>
+    </div>
+    <div class="why-card accent-card">
+      <h4>Со мной</h4>
+      <p>Вхожу в бизнес лично и работаю с тремя вертикалями: продукты, команды, упаковка. Не передаю задачу вниз по цепочке — мне важно получить результат в кратчайшие сроки, поэтому я сама несу за это ответственность.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER — BLUE STRIP -->
+<div class="divider-strip" style="background: var(--blue); padding: 40px 60px; display: flex; align-items: center; justify-content: space-between; gap: 32px;">
+  <p style="font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); max-width: 600px; line-height: 1.4; margin: 0;">15+ лет · 50+ брендов · Россия, ОАЭ, Мексика, Италия</p>
+  <a href="#services" class="btn-primary" style="flex-shrink: 0;">Посмотреть форматы →</a>
+</div>
+
+<!-- BLOCK 9 — CASES -->
+<section class="cases" id="cases">
+  <span class="tick tick-blue"></span>
+  <div class="section-label">Кейсы</div>
+  <div class="clients-count">15+</div>
+  <div class="clients-count-label">проектов с 2016 по 2026</div>
+  <div class="clients-belt">
+    <span class="client-tag">DEPARTAMENT</span>
+    <span class="client-tag">Larnilane</span>
+    <span class="client-tag">Hello IO</span>
+    <span class="client-tag">Yasno</span>
+    <span class="client-tag">Dixi Pro</span>
+    <span class="client-tag">HQ</span>
+    <span class="client-tag">TBTBO</span>
+    <span class="client-tag">EasyProduction</span>
+    <span class="client-tag">Tomat</span>
+    <span class="client-tag">Elikon</span>
+    <span class="client-tag">Community</span>
+    <span class="client-tag">ArtNovi</span>
+    <span class="client-tag">TDI Group</span>
+    <span class="client-tag">Delami</span>
+  </div>
+
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-media" style="padding: 0; background: #000;">
+        <iframe src="https://player.vimeo.com/video/1208164304?badge=0&autopause=0&player_id=0&app_id=58479" width="100%" style="aspect-ratio:16/9; border:none; display:block;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="case-body">
+        <div class="case-label">Бизнес вырос — бренд не успел</div>
+        <h3>Ивент-агентство DELAMI <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">(ex-BRIGHT EVENT AGENCY)</span></h3>
+        <p>Агентство работало на рынке несколько лет, но визуальный язык и позиционирование остались на уровне старта. Бренд перестал отражать реальный уровень компании.</p>
+        <p><strong style="color: var(--text-dark); font-size: 13px;">Что сделала:</strong> аудит → новая платформа бренда → ребрендинг под ключ.</p>
+        <div class="case-result">Большинство клиентов агентства восприняли обновление положительно — бренд совпал с реальностью бизнеса.</div>
+        <a href="https://secrets.tbank.ru/blogi-kompanij/rebrending-kak-instrument-perezagruzki-biznesa/" target="_blank" class="case-media-link">Медиа о проекте →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-media" style="padding: 0; background: #000;">
+        <iframe src="https://player.vimeo.com/video/1210483744?badge=0&autopause=0&player_id=0&app_id=58479" width="100%" style="aspect-ratio:16/9; border:none; display:block;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="case-body">
+        <div class="case-label">Создать новое направление бизнеса</div>
+        <h3>TDI Group</h3>
+        <p>Отсутствие направления брендинга как системной вертикали. Требовалось сформулировать продукты и зайти на высококонкурентный российский рынок брендинга.</p>
+        <p><strong style="color: var(--text-dark); font-size: 13px;">Что сделала:</strong> продукты, позиционирование, ценообразование, подход к командам, платформа бренда, ребрендинг, фестивальная стратегия.</p>
+        <div class="case-result">18 фестивальных отметок · 10 наград · ТОП-10 брендинговых агентств России</div>
+        <a href="https://www.sostav.ru/blogs/282558/63262" target="_blank" class="case-media-link">Медиа о проекте →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-media" style="padding: 0; background: #000;">
+        <iframe src="https://player.vimeo.com/video/1210487831?badge=0&autopause=0&player_id=0&app_id=58479" width="100%" style="aspect-ratio:16/9; border:none; display:block;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="case-body">
+        <div class="case-label">Бренд отставал, бизнес — нет</div>
+        <h3>Olimpbet</h3>
+        <p>Пересборка маркетинга, команды, процессов, реализация первого за 10 лет ребрендинга компании, чтобы быть в ногу со временем.</p>
+        <p><strong style="color: var(--text-dark); font-size: 13px;">Что сделала:</strong> разработала стратегию развития маркетинга на 2 года, пересобрала команду, позиционирование, новый подход к коммуникации, осуществила разработку и внедрение ребрендинга.</p>
+        <div class="case-result">Увеличение выручки в 2,06 раза — на 106% за 2 года</div>
+        <a href="https://www.vedomosti.ru/sport/bookmakers/articles/2023/06/06/978197-rebrending-olimpbet" target="_blank" class="case-media-link">Медиа о проекте →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-media" style="background: #131315; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; color: #253FF6; letter-spacing: 0.08em; text-align: center;">WORK IN PROGRESS</span>
+      </div>
+      <div class="case-body">
+        <div class="case-label">Бизнес на грани — нужно было пересобрать всё</div>
+        <h3>Одно из старейших брендинговых агентств</h3>
+        <p>Компания оказалась в точке, где без системных изменений двигаться дальше было невозможно.</p>
+        <p><strong style="color: var(--text-dark); font-size: 13px;">Что сделала:</strong> антикризисный план, пересборка продуктов, ценообразования, команд и операционной модели, ребрендинг.</p>
+        <div class="case-result">Проект в процессе запуска</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://drive.google.com/file/d/1ZzBYHHNmHAcpQZR5DoEOrlEjVyKVsOZ0/view?usp=drive_link" target="_blank" class="portfolio-link">Смотреть всё портфолио →</a>
+</section>
+
+<!-- BLOCK 6 — SERVICES TABS -->
+<section class="services-tabs" id="services">
+  <span class="tick"></span>
+  <div class="section-label" style="color: var(--muted2);">Услуги</div>
+  <h2 class="section-title">С кем и как я работаю</h2>
+
+  <div class="tabs-switcher">
+    <button class="tab-btn tab-active" id="tab-founders" onclick="switchTab('founders')">Фаундерам</button>
+    <button class="tab-btn" id="tab-specialists" onclick="switchTab('specialists')">Специалистам</button>
+  </div>
+
+  <div id="panel-founders">
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-header">
+          <h3>Бренд-спринт «Позиционирование за 2 дня»</h3>
+          <div class="product-duration">2 дня</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">80 000 — 120 000 ₽</div>
+          <p class="product-desc">Готовая платформа позиционирования — для питча, презентации или запуска.</p>
+          <button class="product-toggle" onclick="toggleProduct(this)">Подробнее <span>+</span></button>
+        </div>
+        <div class="product-details">
+          <ul>
+            <li>Экспресс-аудит рынка и аудитории</li>
+            <li>Формулировка позиционирования</li>
+            <li>Проверка вариантов</li>
+            <li>Финальный документ с платформой</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <h3>Аудит и платформа бренда</h3>
+          <div class="product-duration">3–4 недели</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">250 000 — 350 000 ₽</div>
+          <p class="product-desc">Глубокий аудит и стратегия бренда — основа перед любыми визуальными изменениями.</p>
+          <button class="product-toggle" onclick="toggleProduct(this)">Подробнее <span>+</span></button>
+        </div>
+        <div class="product-details">
+          <ul>
+            <li>Аудит рынка и конкурентов</li>
+            <li>Разработка стратегии бренда</li>
+            <li>Платформа бренда</li>
+            <li>Стратегический документ для дизайн-команды</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-card featured">
+        <div class="product-header">
+          <div class="product-badge">⭐ Приоритетный формат</div>
+          <h3>Бренд под ключ</h3>
+          <div class="product-duration">4–6 недель</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">300 000 — 450 000 ₽</div>
+          <p class="product-desc">От аудита до визуального языка и контент-плана — всё в одних руках, от начала до конца.</p>
+          <button class="product-toggle" onclick="toggleProduct(this)">Подробнее <span>+</span></button>
+        </div>
+        <div class="product-details">
+          <ul>
+            <li>Аудит рынка и конкурентов</li>
+            <li>Платформа бренда</li>
+            <li>Подходы к неймингу (если нужен)</li>
+            <li>Визуальный язык</li>
+            <li>Контент-план на 3 месяца</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <h3>Ребрендинг под ключ</h3>
+          <div class="product-duration">2–4 месяца</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">200 000 — 300 000 ₽/мес</div>
+          <p class="product-desc">Полная пересборка бренда — от диагностики до контроля реализации с подрядчиками.</p>
+          <button class="product-toggle" onclick="toggleProduct(this)">Подробнее <span>+</span></button>
+        </div>
+        <div class="product-details">
+          <ul>
+            <li>Диагностика текущего бренда</li>
+            <li>Интервью команды и клиентов (8–12 чел.)</li>
+            <li>Новая платформа бренда</li>
+            <li>Визуальный язык и подходы к неймингу</li>
+            <li>Коммуникационный гайд</li>
+            <li>Контроль реализации с подрядчиками</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="panel-specialists" style="display: none;">
+    <p class="specialists-desc">Если вы работаете с брендом в том или ином качестве — помогу выстроить карьерную стратегию и сделать следующий шаг осознанно, не случайно. Разберём опыт, набор активов и построим конкретный план роста.</p>
+    <div class="specialists-grid">
+      <div class="product-card">
+        <div class="product-header">
+          <h3>Карьерная консультация</h3>
+          <div class="product-duration">60 минут</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">15 000 ₽</div>
+          <p class="product-desc">Разбираем вашу текущую ситуацию, карьерные цели и конкретные шаги к следующему уровню.</p>
+        </div>
+      </div>
+      <div class="product-card featured">
+        <div class="product-header">
+          <div class="product-badge">⭐ Глубокая работа</div>
+          <h3>Менторинг</h3>
+          <div class="product-duration">По согласованию</div>
+        </div>
+        <div class="product-body">
+          <div class="product-price">от 100 000 ₽</div>
+          <p class="product-desc">Системная работа над карьерой: портфель, позиционирование на рынке, стратегия роста до бренд-директора.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 32px; text-align: center;">
+      <a href="https://telegram.me/@Annabranding" target="_blank" class="btn-primary">Написать мне →</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- BLOCK 5 — ENTRY POINT -->
+<section class="entry" id="entry">
+  <span class="tick"></span>
+  <div class="section-label" style="color: rgba(255,255,255,0.6);">Точка входа</div>
+  <h2 class="section-title">Не готовы сразу на полный проект? Начните с этого</h2>
+  <div class="entry-grid">
+    <div class="entry-card">
+      <h3>Экспресс-разбор бренда</h3>
+      <p class="meta">48 часов · видеоразбор + письменное саммари</p>
+      <p>Даёте мне материалы — я смотрю, думаю, записываю видеоразбор или созваниваюсь с вами, и делаю письменное саммари: что конкретно не работает и почему. Без воды и общих слов — только то, что реально мешает.</p>
+      <div class="entry-price">15 000 — 25 000 ₽</div>
+    </div>
+    <div class="entry-card">
+      <h3>Консультация «Разбираем вашу ситуацию»</h3>
+      <p class="meta">90 минут · живой разговор</p>
+      <p>Берём конкретный вопрос или ситуацию — разбираем, где корень проблемы, и что с этим делать. На выходе — не просто ответы, а конкретный план следующих шагов.</p>
+      <div class="entry-price">25 000 — 35 000 ₽</div>
+    </div>
+  </div>
+  <p style="margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.6);">Каждый формат — самостоятельная ценность, даже если дальше не пойдёте. Но большинство идут дальше.</p>
+</section>
+
+<!-- BLOCK 8 — FAQ -->
+<section class="faq" id="faq">
+  <span class="tick"></span>
+  <div class="section-label" style="color: var(--muted2);">FAQ</div>
+  <h2 class="section-title">Вопросы, которые задают почти все</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Нет кейса в моей нише — это проблема?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Не проблема. Покажу кейс ближайшей ниши и объясню логику переноса. Если хотите сначала увидеть подход на своём случае — начните с экспресс-разбора.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Не понимаю, за что конкретно плачу</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">За каждым форматом стоит конкретный артефакт на выходе: платформа бренда, визуальный язык, контент-план. Никаких размытых «концепций» и «стратегических сессий» без результата. Перед стартом вы точно знаете, что получите и когда.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Может, лучше агентство?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Агентство — это менеджер между вами и командой, 3–6 месяцев и от 1,5 млн до бесконечности ₽. Я — это я. Работаю лично, вхожу глубоко, отвечаю за результат сама. Это принципиально разные вещи.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Почему вы, а не консультант с командой?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Команда подключается под конкретные задачи — дизайн, разработка, исследования. Но стратегию, решения и контроль качества я не делегирую. Вы всегда работаете со мной, а не с тем, кто меня заменяет.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Как понять, что мне нужно — аудит, спринт или полный проект?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Начните с экспресс-разбора или консультации — после этого будет понятно. Я не продаю большой проект там, где хватит малого.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 11 — CTA FINAL -->
+<section class="cta-final" id="cta">
+  <span class="tick tick-blue" style="margin: 0 auto 32px;"></span>
+  <h2>Чиню то, что сломано. Строю то, чего ещё <em>нет</em>.</h2>
+  <p>Если узнали свою ситуацию — напишите. Разберёмся.</p>
+  <div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin-top: 32px;">
+    <a href="https://telegram.me/brandsandbusiness" target="_blank" style="font-size: 15px; font-weight: 700; color: var(--text-dark); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">Telegram</a>
+    <a href="https://www.linkedin.com/in/anna-kulysova/" target="_blank" style="font-size: 15px; font-weight: 700; color: var(--text-dark); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Анна Кулысова</p>
+  <p style="color: var(--muted2);">kulysova.ru · <a href="/privacy_policy.html" style="color: var(--muted2); text-decoration: none; border-bottom: 1px solid #444;">Политика конфиденциальности</a> · <a href="/oferta.html" style="color: var(--muted2); text-decoration: none; border-bottom: 1px solid #444;">Публичная оферта</a></p>
+</footer>
+
+<script>
+  function switchTab(tab) {
+    const founders = document.getElementById('panel-founders');
+    const specialists = document.getElementById('panel-specialists');
+    const tabF = document.getElementById('tab-founders');
+    const tabS = document.getElementById('tab-specialists');
+    if (tab === 'founders') {
+      founders.style.display = 'block';
+      specialists.style.display = 'none';
+      tabF.classList.add('tab-active');
+      tabS.classList.remove('tab-active');
+    } else {
+      founders.style.display = 'none';
+      specialists.style.display = 'block';
+      tabS.classList.add('tab-active');
+      tabF.classList.remove('tab-active');
+    }
+  }
+
+  function toggleProduct(btn) {
+    const card = btn.closest('.product-card');
+    const details = card.querySelector('.product-details');
+    const icon = btn.querySelector('span');
+    const isOpen = details.classList.contains('open');
+    details.classList.toggle('open');
+    icon.textContent = isOpen ? '+' : '−';
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+<script>
+  function switchTab(tab) {
+    const founders = document.getElementById('panel-founders');
+    const specialists = document.getElementById('panel-specialists');
+    const tabF = document.getElementById('tab-founders');
+    const tabS = document.getElementById('tab-specialists');
+    if (tab === 'founders') {
+      founders.style.display = 'block';
+      specialists.style.display = 'none';
+      tabF.classList.add('tab-active');
+      tabS.classList.remove('tab-active');
+    } else {
+      founders.style.display = 'none';
+      specialists.style.display = 'block';
+      tabS.classList.add('tab-active');
+      tabF.classList.remove('tab-active');
+    }
+  }
+
+  function toggleProduct(btn) {
+    const card = btn.closest('.product-card');
+    const details = card.querySelector('.product-details');
+    const icon = btn.querySelector('span');
+    const isOpen = details.classList.contains('open');
+    details.classList.toggle('open');
+    icon.textContent = isOpen ? '+' : '−';
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
